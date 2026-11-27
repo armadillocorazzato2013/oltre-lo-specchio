@@ -1,0 +1,294 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oltre lo Specchio</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background-color: #0b1120;
+    color: #ffffff;
+    margin:
+0;
+    padding: 15px;
+    display: flex;
+    justify-content: center;
+  }
+  .contenitore {
+    width: 100%;
+    max-width: 480px;
+    background-color: #1e293b;
+    padding: 20px;
+    border-radius: 15px;
+    border: 1px solid #334155;
+  }
+  h1 {
+    text-align: center;
+    color: #38bdf8;
+    font-size: 22px;
+    margin-top: 0;
+  }
+  .barre {
+    display: flex;
+    gap: 10px;
+    background-color: #0f172a;
+    padding: 12px;
+    border-radius: 10px;
+    margin-bottom: 18px;
+  }
+  .colonna {
+    flex: 1;
+  }
+  .etichetta {
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 5px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .sfondo-barra {
+    background-color: #334155;
+    height: 10px;
+    border-radius: 5px;
+    overflow: hidden;
+  }
+  #barra-auto {
+    background-color: #10b981;
+    height: 100%;
+    width: 50%;
+  }
+  #barra-ansia {
+    background-color: #f43f5e;
+    height: 100%;
+    width: 30%;
+  }
+  .avviso {
+    background-color: #0f172a;
+    border-left: 4px solid #38bdf8;
+    padding: 10px;
+    margin-bottom: 15px;
+    font-size: 14px;
+    display: none;
+  }
+  .titolo-cap {
+    color: #38bdf8;
+    font-weight: bold;
+    font-size: 14px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .descrizione {
+    font-size: 16px;
+    line-height: 1.5;
+    margin-bottom: 18px;
+  }
+  .pulsante {
+    display: block;
+    width: 100%;
+    background-color: #334155;
+    color: #ffffff;
+    border: 1px solid #475569;
+    padding: 14px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    text-align: left;
+    font-size: 15px;
+    cursor: pointer;
+  }
+  .pulsante:hover {
+    background-color: #475569;
+    border-color: #38bdf8;
+  }
+  .risultato {
+    background-color: #0f172a;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    line-height: 1.6;
+    display: none;
+  }
+  .btn-riavvia {
+    display: none;
+    width: 100%;
+    background-color: #38bdf8;
+    color: #0f172a;
+    font-weight: bold;
+    border: none;
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+
+<div class="contenitore">
+  <h1>OLTRE LO SPECCHIO</h1>
+
+  <div class="barre">
+    <div class="colonna">
+      <div class="etichetta"><span>AUTOSTIMA</span><span id="num-auto">50%</span></div>
+      <div class="sfondo-barra"><div id="barra-auto"></div></div>
+    </div>
+    <div class="colonna">
+      <div class="etichetta"><span>ANSIA</span><span id="num-ansia">30%</span></div>
+      <div class="sfondo-barra"><div id="barra-ansia"></div></div>
+    </div>
+  </div>
+
+  <div id="box-avviso" class="avviso"></div>
+  <div id="titolo" class="titolo-cap">Capitolo 1 - Il silenzio digitale</div>
+  <div id="testo" class="descrizione">Sono le 14:30. Hai scritto ad Alex stamattina per organizzare la serata. Nessuna risposta, ma l'ultimo accesso risale a 10 minuti fa.</div>
+
+  <div id="area-bottoni">
+    <button class="pulsante" id="btnA" onclick="rispondi('A')">A) Mandi subito un altro messaggio: Tutto ok? Ho fatto qualcosa?</button>
+    <button class="pulsante" id="btnB" onclick="rispondi('B')">B) Controlli ossessivamente i suoi ultimi like e follower sui social.</button>
+    <button class="pulsante" id="btnC" onclick="rispondi('C')">C) Posi il telefono e ti dedichi a un tuo hobby o sport.</button>
+    <button class="pulsante" id="btnD" onclick="rispondi('D')">D) Cancelli il messaggio inviato per orgoglio prima che lo legga.</button>
+  </div>
+
+  <div id="box-risultato" class="risultato"></div>
+  <button id="btn-reset" class="btn-riavvia" onclick="ricomincia()">Ricomincia il test</button>
+</div>
+
+<script>
+  var auto = 50;
+  var ansia = 30;
+  var turno = 1;
+  var contA = 0;
+  var contB = 0;
+  var contC = 0;
+  var contD = 0;
+
+  function rispondi(scelta) {
+    var avviso = document.getElementById("box-avviso");
+    avviso.style.display = "block";
+
+    if (scelta === "A") { contA++; auto -= 12; ansia += 14; }
+    if (scelta === "B") { contB++; auto -= 12; ansia += 18; }
+    if (scelta === "C") { contC++; auto += 16; ansia -= 12; }
+    if (scelta === "D") { contD++; auto -= 6;  ansia += 14; }
+
+    if (turno === 1) {
+      if (scelta === "A") avviso.textContent = "Alex risponde freddo dopo un'ora dicendo che lavorava. Ti senti in colpa.";
+      if (scelta === "B") avviso.textContent = "Vedi un suo like recente a un'altra persona. La mente inizia a correre.";
+      if (scelta === "C") avviso.textContent = "Ti immergi in cio che ami. Il telefono smette di essere il centro del mondo.";
+      if (scelta === "D") avviso.textContent = "Il gesto impulsivo aumenta solo la tua agitazione interna.";
+    }
+    if (turno === 2) {
+      if (scelta === "A") avviso.textContent = "Vai da Alex, ma percepisci freddo. Senti di aver forzato la mano.";
+      if (scelta === "B") avviso.textContent = "L'isolamento amplifica ogni tuo dubbio e senso di vuoto.";
+      if (scelta === "C") avviso.textContent = "Esci con i tuoi amici! La serata prende una piega leggera e divertente.";
+      if (scelta === "D") avviso.textContent = "Usi la rabbia come scudo, ma dentro resti ferito.";
+    }
+    if (turno === 3) {
+      if (scelta === "A") avviso.textContent = "Metti i tuoi bisogni sotto il tappeto pur di non creare attrito.";
+      if (scelta === "B") avviso.textContent = "Giochi al tiro alla fune, ma passi il tempo a controllare il telefono.";
+      if (scelta === "C") avviso.textContent = "Hai comunicato un confine con rispetto. Ti senti adulto e saldo.";
+      if (scelta === "D") avviso.textContent = "Il sarcasmo alza un muro. Inizia uno scambio di messaggi teso.";
+    }
+    if (turno === 4) {
+      if (scelta === "A") avviso.textContent = "Percepisci un leggero imbarazzo. Ti senti fuori posto.";
+      if (scelta === "B") avviso.textContent = "I film mentali ripartono da zero.";
+      if (scelta === "C") avviso.textContent = "Sei sicuro di te, non hai bisogno di elemosinare tempo.";
+      if (scelta === "D") avviso.textContent = "La chiusura difensiva ti lascia l'amaro in bocca.";
+    }
+    if (turno === 5) {
+      if (scelta === "A") avviso.textContent = "Hai rinunciato di nuovo a te stesso per adattarti all'altro.";
+      if (scelta === "B") avviso.textContent = "L'ansia anticipatoria ti ruba il presente.";
+      if (scelta === "C") avviso.textContent = "Hai messo te stesso sullo stesso piano dell'altro. Questo e equilibrio.";
+      if (scelta === "D") avviso.textContent = "La ripicca non porta serenita, ma solo distanza.";
+    }
+
+    if (auto > 100) auto = 100;
+    if (auto < 0) auto = 0;
+    if (ansia > 100) ansia = 100;
+    if (ansia < 0) ansia = 0;
+
+    document.getElementById("num-auto").textContent = auto + "%";
+    document.getElementById("num-ansia").textContent = ansia + "%";
+    document.getElementById("barra-auto").style.width = auto + "%";
+    document.getElementById("barra-ansia").style.width = ansia + "%";
+
+    turno++;
+    prossimoTurno();
+  }
+
+  function prossimoTurno() {
+    var titolo = document.getElementById("titolo");
+    var testo = document.getElementById("testo");
+    var btnA = document.getElementById("btnA");
+    var btnB = document.getElementById("btnB");
+    var btnC = document.getElementById("btnC");
+    var btnD = document.getElementById("btnD");
+
+    if (turno === 2) {
+      titolo.textContent = "Capitolo 2 - Il cambio di programma";
+      testo.textContent = "Alle 19:00 Alex ti scrive: Scusa, oggi sono distrutto, stasera preferisco stare solo.";
+      btnA.textContent = "A) Ti offri di andare tu da lui a portargli la cena pur di vederlo.";
+      btnB.textContent = "B) Rispondi solo Ok e resti a casa al buio a rimuginare.";
+      btnC.textContent = "C) Accetti con calma e chiami i tuoi amici per uscire insieme.";
+      btnD.textContent = "D) Rispondi secco: Perfetto, tanto avevo gia di meglio da fare.";
+    } else if (turno === 3) {
+      titolo.textContent = "Capitolo 3 - Il giorno dopo";
+      testo.textContent = "La mattina seguente Alex ti scrive come se nulla fosse: Buongiorno! Come stai?";
+      btnA.textContent = "A) Fai finta di nulla e ti mostri subito dolce e disponibile.";
+      btnB.textContent = "B) Visualizzi il messaggio e aspetti ore prima di rispondere.";
+      btnC.textContent = "C) Rispondi con gentilezza, spiegando che avresti preferito piu preavviso.";
+      btnD.textContent = "D) Rispondi in modo sarcastico: Ah, allora ti ricordi che esisto!";
+    } else if (turno === 4) {
+      titolo.textContent = "Capitolo 4 - L'incontro casuale";
+      testo.textContent = "Nel pomeriggio incroci Alex per strada con un collega. Ti saluta con un sorriso veloce, sembrando di fretta.";
+      btnA.textContent = "A) Ti fermi comunque cercando di trattenerlo a parlare.";
+      btnB.textContent = "B) Torni a casa chiedendoti ossessivamente chi fosse quella persona.";
+      btnC.textContent = "C) Ricambi il sorriso con naturalezza e prosegui per la tua strada.";
+      btnD.textContent = "D) Fai finta di non averlo visto e tiri dritto a testa bassa.";
+    } else if (turno === 5) {
+      titolo.textContent = "Capitolo 5 - Davanti allo specchio";
+      testo.textContent = "La sera seguente Alex ti propone di vedervi domani. Guardi il tuo riflesso prima di rispondere. Cosa decidi?";
+      btnA.textContent = "A) Accetti subito cancellando un impegno che avevi gia preso.";
+      btnB.textContent = "B) Accetti, ma passi la notte in preda all'ansia di non piacere.";
+      btnC.textContent = "C) Proponi un giorno in cui sei davvero libero rispettando i tuoi spazi.";
+      btnD.textContent = "D) Rifiuti senza dare spiegazioni per fargli provare cio che hai provato tu.";
+    } else {
+      document.getElementById("area-bottoni").style.display = "none";
+Usa il codice con cautela.
+titolo.textContent = "RISULTATO FINALE";
+testo.textContent = "Ecco il conteggio delle tue risposte su 5 domande:";
+var massimo = Math.max(contA, contB, contC, contD);
+var stima = "";
+if (massimo === contC) {
+stima = "PREVALENZA C (Equilibrio e Sicurezza): Hai protetto i tuoi spazi comunicando confini sani e rispettando te stesso.";
+} else if (massimo === contA) {
+stima = "PREVALENZA A (Tendenza alla Rincorsa): Metti i bisogni dell'altro davanti ai tuoi per paura di perderlo.";
+} else if (massimo === contB) {
+stima = "PREVALENZA B (Controllo e Rimuginio): Di fronte ai dubbi ti chiudi nei pensieri, alimentando l'ansia.";
+} else {
+stima = "PREVALENZA D (Reattivita e Difesa): Usi orgoglio o sarcasmo come scudo quando ti senti ferito.";
+}
+var boxRis = document.getElementById("box-risultato");
+boxRis.style.display = "block";
+boxRis.textContent = "Risposta A: " + contA + "/5 | Risposta B: " + contB + "/5 | Risposta C: " + contC + "/5 | Risposta D: " + contD + "/5 --- " + stima;
+document.getElementById("btn-reset").style.display = "block";
+}
+}
+function ricomincia() {
+auto = 50; ansia = 30; turno = 1; contA = 0; contB = 0; contC = 0; contD = 0;
+document.getElementById("box-avviso").style.display = "none";
+document.getElementById("box-risultato").style.display = "none";
+document.getElementById("btn-reset").style.display = "none";
+document.getElementById("area-bottoni").style.display = "block";
+document.getElementById("num-auto").textContent = "50%";
+document.getElementById("num-ansia").textContent = "30%";
+document.getElementById("barra-auto").style.width = "50%";
+document.getElementById("barra-ansia").style.width = "30%";
+document.getElementById("titolo").textContent = "Capitolo 1 - Il silenzio digitale";
+document.getElementById("testo").textContent = "Sono le 14:30. Hai scritto ad Alex stamattina per organizzare la serata. Nessuna risposta, ma l'ultimo accesso risale a 10 minuti fa.";
+document.getElementById("btnA").textContent = "A) Mandi subito un altro messaggio: Tutto ok? Ho fatto qualcosa?";
+document.getElementById("btnB").textContent = "B) Controlli ossessivamente i suoi ultimi like e follower sui social.";
+document.getElementById("btnC").textContent = "C) Posi il telefono e ti dedichi a un tuo hobby o sport.";
+document.getElementById("btnD").textContent = "D) Cancelli il messaggio inviato per orgoglio prima che lo legga.";
+}
